@@ -1,0 +1,143 @@
+import { Chapter, Field, ProductField } from "../../components/InvoiceFields";
+
+export const providerFields: Chapter[] = [
+{
+title: "Provider Details",
+fields: [
+{ label: "Name", value: "Nirbhay Fasteners" },
+{ label: "Address", value: "Unit No. 15/16/17, Building A6, Padmavati Industrial Complex, Kalher Pipeline" },
+{ label: "City", value: "Bhiwandi" },
+{ label: "State", value: "Maharashtra" },
+{ label: "Country", value: "India" },
+{ label: "Pincode", value: "421302" },
+{ label: "Contact No.", value: "" },
+{ label: "PAN No.", value: "" },
+{ label: "GSTIN", value: "27ACZPT8030A1Z9" },
+{ label: "CIN No.", value: "" },
+{ label: "TAN", value: "" },
+{ label: "Email", value: "[sales@nirbhayfasteners.com](mailto:sales@nirbhayfasteners.com)" },
+{ label: "Bank Name", value: "" },
+{ label: "Account No.", value: "" },
+{ label: "IFSC Code", value: "" },
+],
+},
+];
+
+export const receiverFields: Chapter[] = [
+{
+title: "Receiver Details",
+fields: [
+{ label: "Name", value: "WILO Mather and Platt Pumps Pvt. Ltd." },
+{ label: "Address", value: "Plot No. I-9, I-10, C-1, Ground Floor, Chordia Industrial Park, Opp. Pune-Bangalore Highway" },
+{ label: "City", value: "Khandala, Satara" },
+{ label: "State", value: "Maharashtra" },
+{ label: "Country", value: "India" },
+{ label: "Pincode", value: "412802" },
+{ label: "Contact No.", value: "" },
+{ label: "PAN No.", value: "AABCD3568L" },
+{ label: "GSTIN", value: "27AABCD3568L1ZC" },
+{ label: "CIN No.", value: "" },
+{ label: "TAN", value: "" },
+{ label: "Email", value: "" },
+],
+},
+];
+
+export const invoiceFields: Chapter[] = [
+{
+title: "Invoice Details",
+fields: [
+{ label: "Invoice ID", value: "10701" },
+{ label: "Date of Invoice", value: "09/01/2026" },
+{ label: "Place of Supply", value: "Maharashtra (27)" },
+{ label: "Vendor Code", value: "" },
+{ label: "Due Date", value: "" },
+{ label: "Order Number", value: "" },
+{ label: "Transporter", value: "ACPL" },
+],
+},
+];
+
+export const products: ProductField[] = [
+{
+itemNo: 1,
+itemCode: "",
+description: "Plain Washer M36 (8.8) ISO7089",
+hsnSac: "73182200",
+qty: "644",
+rate: "31.89",
+totalBaseValue: "20537.16",
+cgstRate: "9",
+cgstValue: "1848.34",
+sgstRate: "9",
+sgstValue: "1848.34",
+totalGst: "3696.68",
+totalAmount: "24233.84",
+},
+{
+itemNo: 2,
+itemCode: "",
+description: "Plain Washer M30 (8.8) ISO7089",
+hsnSac: "73182200",
+qty: "286",
+rate: "19.21",
+totalBaseValue: "5494.06",
+cgstRate: "9",
+cgstValue: "494.47",
+sgstRate: "9",
+sgstValue: "494.47",
+totalGst: "988.94",
+totalAmount: "6483.00",
+},
+{
+itemNo: 3,
+itemCode: "",
+description: "Plain Washer M16 (8.8) ISO7089",
+hsnSac: "73182200",
+qty: "5000",
+rate: "5.46",
+totalBaseValue: "27300",
+cgstRate: "9",
+cgstValue: "2457",
+sgstRate: "9",
+sgstValue: "2457",
+totalGst: "4914",
+totalAmount: "32214",
+},
+{
+itemNo: 4,
+itemCode: "",
+description: "Plain Washer M10 (8.8) ISO7089",
+hsnSac: "73182200",
+qty: "1200",
+rate: "1.81",
+totalBaseValue: "2172",
+cgstRate: "9",
+cgstValue: "195.48",
+sgstRate: "9",
+sgstValue: "195.48",
+totalGst: "390.96",
+totalAmount: "2562.96",
+},
+{
+itemNo: 5,
+itemCode: "",
+description: "Plain Washer M20 (8.8) ISO7089",
+hsnSac: "73182200",
+qty: "6400",
+rate: "7.17",
+totalBaseValue: "45888",
+cgstRate: "9",
+cgstValue: "4129.92",
+sgstRate: "9",
+sgstValue: "4129.92",
+totalGst: "8259.84",
+totalAmount: "54147.84",
+},
+];
+
+export const totals: Field[] = [
+{ label: "Overall CGST", value: "9125.21" },
+{ label: "Overall SGST", value: "9125.21" },
+{ label: "Overall Total Amount", value: "119641.64" },
+];

@@ -1,50 +1,289 @@
-# Welcome to your Expo app 👋
+# Wilo Invoice Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile application for viewing, editing, and managing invoices captured from images.  
+Built with Expo, React Native, Expo Router, and Zustand.
 
-## Get started
+The app allows users to browse invoices, inspect detailed invoice data extracted from documents, edit fields, and submit invoices to an external system.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+| Feature | Description |
+|-------|-------------|
+| Invoice List | Displays all invoices with amount, status, and direction |
+| Invoice Detail | Shows full invoice information including provider, receiver, products, and totals |
+| Editable Fields | All extracted fields can be corrected before submission |
+| Product Table | Multi-item invoice support with tax calculations |
+| Image Viewer | Full screen zoomable invoice image |
+| Image Export | Download or share invoice images |
+| Filters | Filter invoices by status or direction |
+| Sample Data | Local invoice samples used for development |
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Layer | Technology |
+|------|-----------|
+| Framework | React Native |
+| Platform | Expo |
+| Routing | Expo Router |
+| State Management | Zustand |
+| Image Viewer | react-native-image-zoom-viewer |
+| Modals | react-native-modal |
+| Media Handling | expo-media-library |
+| Sharing | expo-sharing |
+| Language | TypeScript |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Project Structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+app/
+index.tsx
+invoices.tsx
+connect.tsx
+settings.tsx
+invoice/
+[id].tsx
 
-## Learn more
+assets/
+images/
+logos/
+samples/
 
-To learn more about developing your project with Expo, look at the following resources:
+components/
+InvoiceFields.tsx
+ThemedText.tsx
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+hooks/
+useTheme.ts
 
-## Join the community
+store/
+invoiceStore.ts
+themeStore.ts
 
-Join our community of developers creating universal apps.
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## Invoice Data Model
+
+| Field | Type | Description |
+|------|------|-------------|
+| id | string | Unique invoice ID |
+| title | string | Provider name or invoice title |
+| amount | number | Total invoice amount |
+| date | string | Invoice date |
+| status | enum | Draft, Paid, Processing, Rejected |
+| direction | enum | incoming, outgoing |
+| provider | object | Provider details |
+| receiver | object | Receiver details |
+| invoiceInfo | object | Invoice metadata |
+| products | array | Line item products |
+| totals | object | CGST, SGST, total amount |
+
+---
+
+## Invoice Sections
+
+### Provider Details
+
+| Field |
+|------|
+| Name |
+| Address |
+| City |
+| State |
+| Country |
+| Pincode |
+| Contact No |
+| PAN |
+| GSTIN |
+| CIN |
+| TAN |
+| Email |
+| Bank Name |
+| Account Number |
+| IFSC |
+
+### Receiver Details
+
+| Field |
+|------|
+| Name |
+| Address |
+| City |
+| State |
+| Country |
+| Pincode |
+| Contact No |
+| PAN |
+| GSTIN |
+| CIN |
+| TAN |
+| Email |
+
+### Invoice Details
+
+| Field |
+|------|
+| Invoice ID |
+| Invoice Date |
+| Place of Supply |
+| Vendor Code |
+| Due Date |
+| Order Number |
+| Transporter |
+
+### Product Fields
+
+| Field | Description |
+|------|-------------|
+| itemNo | Line item number |
+| itemCode | Product code |
+| description | Product description |
+| hsnSac | HSN/SAC tax code |
+| qty | Quantity |
+| rate | Unit price |
+| totalBaseValue | Base value |
+| cgstRate | CGST rate |
+| cgstValue | CGST amount |
+| sgstRate | SGST rate |
+| sgstValue | SGST amount |
+| totalGst | Total tax |
+| totalAmount | Final line value |
+
+---
+
+## Setup Instructions
+
+### Install Dependencies
+
+```
+
+npm install
+
+```
+
+### Install Expo Dependencies
+
+```
+
+npx expo install
+
+```
+
+### Run Development Server
+
+```
+
+npx expo start
+
+```
+
+### Run Android Development Build
+
+```
+
+npx expo run:android
+
+```
+
+---
+
+## Permissions
+
+The app requires the following permissions.
+
+| Permission | Purpose |
+|-----------|---------|
+| Media Library | Save invoice images |
+| File Sharing | Share invoices externally |
+
+Configured in `app.json`.
+
+---
+
+## Sample Data
+
+Invoice samples are stored in:
+
+```
+
+assets/samples/
+
+```
+
+Each sample contains:
+
+| File | Purpose |
+|-----|--------|
+| sampleInvoiceX.ts | Parsed invoice data |
+| invoice image | Source invoice image |
+
+These are combined in:
+
+```
+
+sampleInvoices.ts
+
+```
+
+---
+
+## State Management
+
+Zustand store manages invoices.
+
+File:
+
+```
+
+store/invoiceStore.ts
+
+```
+
+Main actions:
+
+| Action | Purpose |
+|------|--------|
+| addInvoice | Add new invoice |
+| deleteInvoice | Remove invoice |
+| updateInvoiceField | Update field values |
+| getInvoice | Fetch invoice by ID |
+
+---
+
+## Image Viewer
+
+The invoice image supports:
+
+| Feature |
+|--------|
+| Pinch zoom |
+| Swipe to dismiss |
+| Download to device |
+| Share to external apps |
+
+---
+
+## Future Improvements
+
+| Feature | Description |
+|--------|-------------|
+| OCR Integration | Automatic invoice extraction |
+| Cloud Sync | Upload invoices to backend |
+| Desktop Sync | Send invoices to connected PC |
+| Invoice Validation | Automatic GST validation |
+| Search | Invoice search by vendor or ID |
+| Analytics | Spending and invoice metrics |
+
+---
+
+## License
+
+Internal project for Wilo engineering workflow.
