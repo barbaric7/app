@@ -41,3 +41,10 @@ app-example
 # generated native folders
 /ios
 /android
+
+.env:2
+key.txt
+
+.env
+backend/.env
+backend/key.txt

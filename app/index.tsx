@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import axios from "axios";
 import * as DocumentPicker from "expo-document-picker";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
@@ -10,7 +11,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
-  View
+  View,
 } from "react-native";
 import { ThemedText } from "../components/ThemedText";
 import { useTheme } from "../hooks/useTheme";
@@ -19,6 +20,53 @@ export default function HomeScreen() {
   const theme = useTheme();
   const [menuVisible, setMenuVisible] = useState(false);
   const router = useRouter();
+  const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+
+  const uploadFileToBackend = async (
+    fileUri: string,
+    fileName: string,
+    mimeType: string,
+  ) => {
+    // Only allow images
+    if (!mimeType.startsWith("image/")) {
+      console.warn("Only images are allowed for upload:", fileName);
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", {
+      uri: fileUri,
+      name: fileName,
+      type: mimeType,
+    } as any);
+
+    try {
+      setUploading(true);
+      setUploadProgress(0);
+
+      const response = await axios.post(
+        "http://192.168.53.1:8000/upload",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          onUploadProgress: (progressEvent) => {
+            const progress = Math.round(
+              (progressEvent.loaded * 100) / (progressEvent.total || 1),
+            );
+            setUploadProgress(progress);
+          },
+        },
+      );
+
+      console.log("Upload successful:", response.data);
+    } catch (error) {
+      console.error("Upload failed:", error);
+    } finally {
+      setUploading(false);
+      setUploadProgress(0);
+    }
+  };
 
   const openPickerMenu = async () => {
     // mimic android "choose source" menu
@@ -26,26 +74,33 @@ export default function HomeScreen() {
       (resolve) => {
         setPickerModal(true);
         pickerResolve.current = resolve;
-      }
+      },
     );
 
-    if (choice === "camera") {
-      const res = await ImagePicker.launchCameraAsync({
-        quality: 1,
-      });
-      console.log(res);
-    }
+    if (choice === "camera" || choice === "gallery") {
+      const res =
+        choice === "camera"
+          ? await ImagePicker.launchCameraAsync({ quality: 1 })
+          : await ImagePicker.launchImageLibraryAsync({ quality: 1 });
 
-    if (choice === "gallery") {
-      const res = await ImagePicker.launchImageLibraryAsync({
-        quality: 1,
-      });
-      console.log(res);
+      if (!res.canceled) {
+        const asset = res.assets[0];
+        const fileName = asset.fileName || `photo-${Date.now()}.jpg`;
+        const mimeType =
+          asset.type === "image" ? "image/jpeg" : "application/octet-stream";
+        await uploadFileToBackend(asset.uri, fileName, mimeType);
+      }
     }
 
     if (choice === "files") {
       const res = await DocumentPicker.getDocumentAsync({});
-      console.log(res);
+      if (res.type === "success") {
+        await uploadFileToBackend(
+          res.uri,
+          res.name,
+          res.mimeType || "application/octet-stream",
+        );
+      }
     }
   };
 
@@ -57,10 +112,38 @@ export default function HomeScreen() {
     pickerResolve.current(type);
   };
 
-  const recentInvoices: any[] = []; // empty placeholder
+  const recentInvoices: any[] = [];
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
+      {uploading && (
+        <View
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            justifyContent: "center",
+            alignItems: "center",
+            backgroundColor: "rgba(0,0,0,0.4)",
+            zIndex: 1000,
+          }}
+        >
+          <View
+            style={{
+              padding: 20,
+              backgroundColor: "white",
+              borderRadius: 10,
+              alignItems: "center",
+            }}
+          >
+            <Text style={{ marginBottom: 10 }}>
+              Uploading... {uploadProgress}%
+            </Text>
+          </View>
+        </View>
+      )}
       {/* Capture Invoice */}
       <TouchableOpacity style={styles.captureCard} onPress={openPickerMenu}>
         <Ionicons name="camera-outline" size={32} color="white" />
@@ -134,7 +217,9 @@ export default function HomeScreen() {
           onPress={() => setPickerModal(false)}
         />
 
-        <View style={[styles.pickerMenu, { backgroundColor: theme.background }]}>
+        <View
+          style={[styles.pickerMenu, { backgroundColor: theme.background }]}
+        >
           <TouchableOpacity
             style={styles.pickerItem}
             onPress={() => choose("camera")}

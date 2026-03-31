@@ -20,7 +20,16 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.WiloInvoiceApp"
+      "package": "com.anonymous.WiloInvoiceApp",
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.ACCESS_MEDIA_LOCATION",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
     },
     "web": {
       "output": "static",
@@ -42,16 +51,22 @@
       ],
       [
         "expo-media-library",
-          {
-            "photosPermission": "Allow app to save invoice images",
-            "savePhotosPermission": "Allow app to save invoice images",
-            "isAccessMediaLocationEnabled": true
-          }
+        {
+          "photosPermission": "Allow app to save invoice images",
+          "savePhotosPermission": "Allow app to save invoice images",
+          "isAccessMediaLocationEnabled": true
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "8b296e76-69f1-41e7-ba02-e4411a0cc89e"
+      }
     }
   }
 }

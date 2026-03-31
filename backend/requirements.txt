@@ -1,0 +1,20 @@
+# Web framework
+fastapi==0.115.6
+uvicorn==0.32.1
+python-multipart==0.0.20
+
+# Azure Document Intelligence
+azure-ai-documentintelligence==1.0.0
+azure-core==1.32.0
+
+# Image preprocessing
+opencv-python-headless==4.13.0.92
+Pillow==12.1.1
+pytesseract==0.3.13
+numpy==2.4.2
+
+# Environment variables
+python-dotenv==1.2.1
+
+# Database
+supabase==2.10.0

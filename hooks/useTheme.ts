@@ -16,9 +16,9 @@ export function useTheme() {
       filterActiveBg: state.filterActiveBg,
       filterText: state.filterText,
       filterActiveText: state.filterActiveText,
-      
+
       card: state.card,
-    }))
+    })),
   );
 
   return theme;
